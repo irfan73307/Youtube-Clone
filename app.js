@@ -63,3 +63,33 @@ searchBtn.addEventListener('click',()=>{
         location.href = searchLink+searchInput.value;
     }
 })
+
+//side bar
+const filterOptions = document.querySelectorAll('.filter-option');
+filterOptions.forEach(option => {
+  option.addEventListener('click', function() {
+    filterOptions.forEach(opt => opt.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// Side bar links
+const linkOptions = document.querySelectorAll('.links');
+linkOptions.forEach(link => {
+  link.addEventListener('click', function() {
+    linkOptions.forEach(l => l.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+//HAmburger Menu// Wait until page is fully loaded
+document.addEventListener("DOMContentLoaded", function () {
+    const toggleBtn = document.querySelector(".toggle-btn");
+    const sideBar = document.querySelector(".side-bar");
+
+    // When hamburger clicked
+    toggleBtn.addEventListener("click", function () {
+        sideBar.classList.toggle("active");
+    });
+});
+
